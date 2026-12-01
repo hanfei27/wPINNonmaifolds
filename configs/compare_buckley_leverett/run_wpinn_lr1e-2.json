@@ -1,0 +1,20 @@
+{
+ "method": "wpinn",
+ "minutes": 100.0,
+ "steps": 96000,
+ "lr": 0.01,
+ "seed": 0,
+ "n_coll": 65536,
+ "n0": 32768,
+ "smoke": 0,
+ "out": "run_wpinn_lr1e-2",
+ "T": 1.0,
+ "alpha": 0.1,
+ "h": 0.01,
+ "eta": 0.002,
+ "centres": 2048,
+ "nodes_per_test": 768,
+ "script_sha256": "9af4ec4b66f018c768a127ee83e88a0a79cf76eeb25d374568ae0d8531b8468f",
+ "torch": "2.5.1+cu121",
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

@@ -1,0 +1,4 @@
+# Versions used for the paper (Python 3.11.16, CUDA 12.1, one NVIDIA RTX 4090).
+torch==2.5.1
+numpy==2.4.6
+matplotlib==3.11.2
