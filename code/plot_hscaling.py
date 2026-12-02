@@ -1,8 +1,8 @@
 """h-scaling of the trained layer-objective networks from the delay-scan records of hscan.py.
 
-Every point is the first initialization (seed 0) after K = 5x10^4 steps; the runs are selected by name, so later
+Every point is the first initialization (seed 0) after N = 5x10^4 steps; the runs are selected by name, so later
 records for the same (case, h) (other seeds, longer training, ablations) cannot replace them. The runs with
-K = 2x10^5 steps at h = 0.0025 are drawn separately as open symbols in the top row.
+N = 2x10^5 steps at h = 0.0025 are drawn separately as open symbols in the top row.
 
 Top row: E_st = E(0), the delay-only distance D(3h/2) = ||u(t) - u(t - 3h/2)|| of the entropy solution (no network), and
 the floor min_d E(d), all space-time relative L1, against h. Bottom row: the minimizing delay d* / h against the median
@@ -57,23 +57,23 @@ for j, (case, title) in enumerate(CASES):
     ax.plot(hs, D, color=ORANGE, lw=1.5, ls=(0, (4, 2.5)), marker="o", ms=3.5, mfc="white", mew=1.2, zorder=2,
             label=r"$D(3h/2)=\|u(t)-u(t-3h/2)\|$, exact solution")
     ax.plot(hs, E, color=BLUE, lw=1.5, marker="o", ms=5, mec="white", mew=0.8, zorder=3,
-            label=r"$E_{\mathrm{st}}=\|v-u\|$, trained network")
+            label=r"$\mathcal{E}_{\mathrm{st}}=\|v-u\|$, trained network")
     ax.plot(hs, F, color=GREEN, lw=1.5, marker="s", ms=4.5, mec="white", mew=0.8, zorder=3,
-            label=r"floor $\mathrm{min}_{d}\,\|v(t)-u(t-d)\|$")
+            label=r"$\|v(t)-u(t-d^\ast)\|$, delayed solution")
     L = LONG[case]
     ax.plot([0.0025], [100 * L["E"][0]], ls="none", marker="o", ms=5.5, mfc="white", mec=BLUE, mew=1.3, zorder=4,
-            label=r"$K=2\times10^5$ at $h=0.0025$")
+            label=r"$N=2\times10^5$ at $h=0.0025$")
     ax.plot([0.0025], [100 * L["E_min"]], ls="none", marker="s", ms=5, mfc="white", mec=GREEN, mew=1.3, zorder=4)
     ax.set_title(title, color=INK, fontsize=10)
     ax.set_ylim(0, 1.12 * max(E))
     if j == 0:
-        ax.set_ylabel("space-time rel. $L^1$ error (%)")
+        ax.set_ylabel("space-time relative $L_1$ error (%)")
         k = hs.index(0.03)
-        ax.annotate(r"$E_{\mathrm{st}}$", (hs[k], E[k]), xytext=(-5, 6), textcoords="offset points", ha="right",
+        ax.annotate(r"$\mathcal{E}_{\mathrm{st}}$", (hs[k], E[k]), xytext=(-5, 6), textcoords="offset points", ha="right",
                     va="bottom", color=INK, fontsize=9)
         ax.annotate(r"$D(3h/2)$", (hs[k], D[k]), xytext=(5, -6), textcoords="offset points", ha="left", va="top",
                     color=INK, fontsize=9)
-        ax.annotate("floor", (hs[-1], F[-1]), xytext=(0, 6), textcoords="offset points", ha="right", color=INK,
+        ax.annotate(r"$\|v(t)-u(t-d^\ast)\|$", (hs[-1], F[-1]), xytext=(0, 6), textcoords="offset points", ha="right", color=INK,
                     fontsize=9)
     ax2 = axes[1, j]
     ax2.axhline(1.5, color=REF, lw=1.0, ls=(0, (4, 2.5)), zorder=1)
@@ -81,7 +81,7 @@ for j, (case, title) in enumerate(CASES):
     ax2.set_ylim(1.0, 2.0)
     ax2.set_xlabel("$h$")
     if j == 0:
-        ax2.set_ylabel(r"best delay $d^\ast/h$")
+        ax2.set_ylabel(r"delay $d^\ast/h$")
         ax2.annotate(r"median of $\mu$: $3/2$", (0.041, 1.5), xytext=(0, -11), textcoords="offset points", ha="right",
                      color=INK2, fontsize=8.5)
     for a in (ax, ax2):

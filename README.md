@@ -1,11 +1,9 @@
-# Minimizing averaged local entropy violations on manifolds
+# Minimizing Integrated Local Entropy Violations with Neural Networks: $L_1$ Stability and Convergence for Scalar Conservation Laws on Manifolds
 
-Code for
+Hanfei Zhou and Lei Shi
 
-> Hanfei Zhou and Lei Shi. *Minimizing averaged local entropy violations with neural networks for scalar
-> conservation laws on manifolds: sharp L1 stability and convergence.*
-
-This repository replaces the code of the earlier version of this work (arXiv:2505.19036).
+This repository contains the code for the numerical experiments in Section 4. It supersedes the code for the earlier
+version of [arXiv:2505.19036](https://arxiv.org/abs/2505.19036).
 
 A space–time ReLU network `v(x, t)` on the sphere, with the ambient coordinates of `x` and the time `t` as input, is
 trained by minimizing the initial mismatch `I_h(v)` plus the positive Kružkov entropy violation integrated over the
@@ -46,35 +44,38 @@ RTX 4090; a run of 5×10^4 steps takes about an hour.
 | `layer_wpinn_s2_dr.py` | Algorithm 1 under the differential rotation: Table 2, Figure 2 |
 | `compare_s2.py`, `compare_bl.py` | Algorithm 1, the wPINN and the PINN on the tilted sine and the Buckley–Leverett flux: Figure 3 |
 | `verify_bl_exact.py` | Buckley–Leverett entropy solution against a finite-volume solution |
-| `layer_wpinn_s2_ablation.py` | Section 4.4: levels outside the data range (`--cgrid weak`), maximum over the sampled centres (`--objective uniform`), coarse Gauss rule, start from `u_0` (`--init stationary`): Table 3, Figure 4 |
-| `certificate_example.py` | Table 4: explicit trial functions |
-| `spatial_term.py` | Table 5: spatial term of the stability proof |
-| `hscan.py` | errors against the delayed entropy solution `u(t - d)`: Figure 5, Table 6 |
-| `diag_lag.py` | delayed errors of single runs (Section 4.6) |
-| `layer_wpinn_s2_i0.py` | Table 6: initial error at `t = 0` (`--initial point`) |
+| `layer_wpinn_s2_ablation.py` | Loss and initialization variants in Section 4.3 (Table 3 and Figure 4). The runs use levels outside the data range (`--cgrid weak`), a maximum over the sampled centres (`--objective uniform`), coarse quadrature, or initialization at `u_0` (`--init stationary`). |
+| `hscan.py` | Errors against the delayed entropy solution `u(t - d)` in Section 4.4 (Figure 5 and Table 4). |
+| `layer_wpinn_s2_i0.py` | Training with the initial error at `t = 0` (`--initial point`) in Section 4.4 (Table 4). |
 | `layer_wpinn_s2_pool.py` | Figure 6: training on a fixed pool of `n` centres (`--pool n`) |
 | `posthoc_eval_layer.py` | evaluation of final networks: `E_st`, `E_T`, `I_h`, `V_T` |
 | `plot_*.py` | Figures 1–6 |
 
-The scripts are the versions that trained the networks of the paper; the SHA-256 in each file of `configs/` identifies
-the script of that run. Their docstrings use the numbering and names of an earlier draft: "layer objective" is the
-loss `J_λ`, "uniform objective" the maximum over the centres, "Tilted Burgers" the tilted sine, "Riemann band" the
-banded Riemann data, "meridian Riemann datum" the hemisphere step.
+Three additional diagnostics come from earlier experiments. `certificate_example.py` evaluates explicit trial
+functions, `spatial_term.py` computes the spatial term in the stability estimate, and `diag_lag.py` measures errors
+against time-shifted solutions for individual runs.
+
+The `script_sha256` field in each file of `configs/` identifies the training script used for that run. Some training
+docstrings use the numbering and names of an earlier draft. The “layer objective” is the loss `J_λ` and the “uniform
+objective” takes the maximum over the centres. “Tilted Burgers”, “Riemann band” and “meridian Riemann datum” denote
+the tilted sine, banded Riemann data and hemisphere step, respectively.
 
 ## Reproducing the results
 
-Training: one line of `jobs/commands.txt` per network, run from the repository root. Each run writes
-`runs/<run>/config.json`, `log.jsonl` (training and evaluation records) and `last.pt` (final network). Run names:
-`r2_*`, `r3_*` are the seed-0 networks of Table 2, `r5_*_s1`, `r6_*_s1` seed 1, `r10_*_s2` seed 2, `r21_merdr_s*` the
-differential rotation; `r4_*`, `r5_harmonic_h005`, `r7_*`, `r8_*` the cutoff widths of Figure 5 (`h = 0.01` is seed 0
-of Table 2) and `r9_*_L` its runs with 2×10^5 steps; `ab_*` the runs of Section 4.4; `ss_*` the fixed pools of
-Figure 6.
+Run the training commands in `jobs/commands.txt` from the repository root. Each command trains one network and writes
+`config.json`, `log.jsonl` (training and evaluation records) and `last.pt` (final network) under `runs/<run>/`.
+
+For Table 2, `r2_*` and `r3_*` use seed 0, `r5_*_s1` and `r6_*_s1` use seed 1, and `r10_*_s2` uses seed 2.
+`r21_merdr_s*` covers the three seeds for differential rotation. The `ab_*` runs give the ablations in Section 4.3
+(Table 3 and Figure 4). Figure 5 uses the seed-0 runs of Table 2 at `h = 0.01` and the `r4_*`, `r5_harmonic_h005`,
+`r7_*` and `r8_*` runs at the other cutoff widths. Its open symbols use `r9_*_L` with 2×10^5 steps.
+The `initial_error_I0/i0_*` runs give the `I_0` column of Table 4. The `ss_*` runs give the fixed-pool results in Figure 6.
 
 Evaluation, inside `runs/`:
 
 ```bash
 python ../code/posthoc_eval_layer.py ../code/layer_wpinn_s2.py last.pt RUN [RUN ...] > posthoc.jsonl   # Tables 2, 3
-python ../code/hscan.py ../code/layer_wpinn_s2.py RUN [RUN ...] > hscan.jsonl                          # Figure 5, Table 6
+python ../code/hscan.py ../code/layer_wpinn_s2.py RUN [RUN ...] > hscan.jsonl                          # Figure 5, Table 4
 ```
 
 Table 2 gives the mean and sample standard deviation over the three seeds of `E_st` and `terminal_avg_rel` in

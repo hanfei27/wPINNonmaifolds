@@ -70,7 +70,7 @@ for ax, ticks in ((axes[1], [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2]), (axes[2], [0.5, 
 axes[0].text(0.55, 0.62, "slope $-1$", transform=axes[0].transAxes, fontsize=7, color=INK2)
 style = [Line2D([], [], color=INK2, lw=1.0, marker="o", ms=3.5, label="independent centres"),
          Line2D([], [], color=INK2, lw=1.0, ls=(0, (3, 2)), marker="o", ms=3.5, mfc="white", label="pool"),
-         Line2D([], [], color=INK2, lw=0.8, ls=":", label="Algorithm 1")]
+         Line2D([], [], color=INK2, lw=0.8, ls=":", label="fresh centres")]
 axes[1].legend(handles=style, frameon=False, fontsize=6.4, labelcolor=INK, loc="upper right",
                bbox_to_anchor=(1.02, 1.0), handlelength=2.4)
 if len(rows) > 1:

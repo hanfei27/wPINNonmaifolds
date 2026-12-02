@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 RUNS = [("run_wpinn_lr1e-2", "wPINN, learning rate $10^{-2}$", "#eb6834", "-", 0.8, "tanh", False),
         ("run_wpinn_lr1e-3", "wPINN, learning rate $10^{-3}$", "#9c3c12", "-", 0.8, "tanh", False),
         ("run_pinn", "PINN", "#1baf7a", (0, (5, 1.5, 1, 1.5)), 1.1, "tanh", False),
-        ("run_ours", "Algorithm 1", "#2a78d6", "-", 1.4, "relu", True)]
+        ("run_ours", "ours", "#2a78d6", "-", 1.4, "relu", True)]
 LEGEND_ORDER = ["run_ours", "run_pinn", "run_wpinn_lr1e-2", "run_wpinn_lr1e-3", "exact"]
 INK, INK2, GRID, REF = "#1f2328", "#57606a", "#e7e7e4", "#9aa0a6"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm",

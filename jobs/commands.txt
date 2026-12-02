@@ -43,7 +43,7 @@ python code/compare_bl.py --method pinn --minutes 100.0 --steps 400000 --lr 0.00
 python code/compare_bl.py --method wpinn --minutes 100.0 --steps 96000 --lr 0.01 --out runs/compare_buckley_leverett/run_wpinn_lr1e-2
 python code/compare_bl.py --method wpinn --minutes 100.0 --steps 96000 --lr 0.001 --out runs/compare_buckley_leverett/run_wpinn_lr1e-3
 
-# Figure 4, Table 3: ingredients of the loss
+# Section 4.3 (Table 3 and Figure 4). Loss and initialization variants.
 python code/layer_wpinn_s2_ablation.py --case riemann --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --steps 50000 --eval-every 2500 --cgrid weak --out runs/ab_riemann_weak
 python code/layer_wpinn_s2_ablation.py --case riemann --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --steps 50000 --eval-every 2500 --cgrid weak --init stationary --out runs/ab_riemann_stat_weak
 python code/layer_wpinn_s2_ablation.py --case riemann --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --steps 50000 --eval-every 2500 --init stationary --out runs/ab_riemann_stat_kruzkov
@@ -86,7 +86,7 @@ python code/layer_wpinn_s2.py --case harmonic --alpha 0.1 --h 0.0025 --eta 0.000
 python code/layer_wpinn_s2.py --case sawtooth --alpha 0.1 --h 0.0025 --eta 0.0005 --nr 8 --nphi 24 --nt 4 --steps 200000 --eval-every 10000 --out runs/r9_sawtooth_h0025_L
 python code/layer_wpinn_s2.py --case sine_band --alpha 0.1 --h 0.0025 --eta 0.0005 --nr 8 --nphi 24 --nt 4 --steps 200000 --eval-every 10000 --out runs/r9_sine_band_h0025_L
 
-# Table 6: initial error I_0 in place of I_h
+# Section 4.4 (Table 4). Training with the initial error I_0 in place of I_h.
 python code/layer_wpinn_s2_i0.py --case tilted --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --initial point --steps 50000 --eval-every 2500 --out runs/initial_error_I0/i0_tilted
 python code/layer_wpinn_s2_i0.py --case sawtooth --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --initial point --steps 50000 --eval-every 2500 --out runs/initial_error_I0/i0_sawtooth
 python code/layer_wpinn_s2_i0.py --case harmonic --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --initial point --steps 50000 --eval-every 2500 --out runs/initial_error_I0/i0_harmonic
@@ -103,12 +103,14 @@ python code/layer_wpinn_s2_pool.py --case sine_band --alpha 0.1 --h 0.01 --eta 0
 python code/layer_wpinn_s2_pool.py --case sine_band --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --steps 50000 --eval-every 2500 --pool 32768 --out runs/ss_sine_band_n32768
 python code/layer_wpinn_s2_pool.py --case sine_band --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --steps 50000 --eval-every 2500 --pool 131072 --out runs/ss_sine_band_n131072
 python code/layer_wpinn_s2_pool.py --case sine_band --alpha 0.1 --h 0.01 --eta 0.002 --nr 8 --nphi 24 --nt 4 --steps 50000 --eval-every 2500 --pool 524288 --out runs/ss_sine_band_n524288
-# Table 4: explicit trial functions, no training (writes certificate_results.json in the working directory)
+
+# Additional diagnostic from earlier experiments. Evaluate explicit trial functions and write
+# certificate_results.json in the working directory.
 python code/certificate_example.py
 
-# Table 5: spatial term B_lambda under the differential rotation, no training. Arguments: alpha, shock speed of the
-# trial (0.5 = entropy solution), beta in kappa(z) = 1 + beta z, six quadrature sizes, number of processes.
-# runs/spatial_term/refine.txt holds the first three commands, runs/spatial_term/alphas.txt the others.
+# Additional diagnostic from earlier experiments. Compute the spatial term B_lambda under differential rotation.
+# Arguments are alpha, the trial shock speed (0.5 for the entropy solution), beta in kappa(z) = 1 + beta z,
+# six quadrature sizes and the number of processes. Each command prints its result to standard output.
 OMP_NUM_THREADS=1 python code/spatial_term.py 0.3 0.6 0.5 256 48 8 16 6 2 24
 OMP_NUM_THREADS=1 python code/spatial_term.py 0.3 0.6 0.5 512 96 12 24 8 3 24
 OMP_NUM_THREADS=1 python code/spatial_term.py 0.3 0.6 0.5 1024 192 16 32 10 3 24
